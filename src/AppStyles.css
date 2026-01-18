@@ -1,41 +1,152 @@
+/*/* =========================
+   🌮 La Cueva Global Theme
+   ========================= */
+
+:root {
+  --bg-cream: #FAF8F2;          /* Paper / tortilla color */
+  --mex-green: #385B57;         /* Deep cactus green */
+  --mex-red: #B43D2F;           /* Clay red */
+  --mex-red-dark: #8E2D22;      /* Darker red for hover */
+  --mex-orange: #D67A42;        /* Accent orange (for logos or details) */
+  --text-ink: #1E1E1E;          /* Deep neutral ink for text */
+}
+
+/* =========================
+   Global resets & layout
+   ========================= */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Raleway", sans-serif;
+  font-family: Lucida Grande, Helvetica, Arial, sans-serif;
 }
 
 body {
-  background-color: #fff;
+  background-color: var(--bg-cream);
+  background-repeat: repeat;
+  background-size: 600px auto;
+  color: var(--text-ink);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
-.title {
-  color: #ffffff;
-  font-size: 3rem;
+/* =========================
+   Typography
+   ========================= */
+h1, h2, h3, h4, h5 {
+  color: var(--mex-green);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+p {
+  font-size: 1rem;
+  color: var(--text-ink);
+}
+
+/* =========================
+   Buttons
+   ========================= */
+.btn {
+  background-color: var(--mex-red);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 0.75rem 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--mex-red-dark);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   Navigation Bar
+   ========================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-cream);
+  padding: 1rem 3rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-logo img {
+  width: 50px;
+  height: 50px;
+}
+
+.nav-logo span {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.6rem;
+  color: var(--mex-green);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: var(--mex-green);
+  text-decoration: none;
   font-weight: 700;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--mex-orange); 
+}
+
+.nav-btn {
+  background-color: var(--mex-red);
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  padding: 0.6rem 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.nav-btn:hover {
+  background-color: var(--mex-red-dark);
+}
+
+/* =========================
+   Catering Section
+   ========================= */
+.catering-section {
   text-align: center;
+  padding: 6rem 2rem;
+  background-color: var(--bg-cream);
+}
+
+.catering-section h2 {
+  color: var(--mex-green);
+  font-size: 2rem;
   margin-bottom: 2rem;
 }
 
-.app {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.react-logo {
-  width: 100px;
-  height: 100px;
-  animation: spin 15s linear infinite;
+.catering-section .btn {
+  font-size: 1rem;
 }

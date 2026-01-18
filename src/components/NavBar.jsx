@@ -1,35 +1,33 @@
+// components/NavBar.jsx
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "./NavBarStyles.css";
+import logo from "../assets/logo-with-txt-173x222.png"; // <-- use your actual file name
+// NOTE: IMPORT THE IMAGE LATER
 
-const NavBar = ({ user, onLogout }) => {
+export default function NavBar() {
   return (
-    <nav className="navbar">
-      <div className="nav-brand">
-        <Link to="/">Capstone II</Link>
-      </div>
+    <nav className="lc-nav">
+      <div className="lc-nav__inner">
+        {/* LEFT: logo + script */}
+        <Link to="/" className="lc-brand">
+           <img className="lc-brand__logo" src={logo} alt="La Cueva Fonda" /> 
+        </Link>
 
-      <div className="nav-links">
-        {user ? (
-          <div className="user-section">
-            <span className="username">Welcome, {user.username}!</span>
-            <button onClick={onLogout} className="logout-btn">
-              Logout
-            </button>
-          </div>
-        ) : (
-          <div className="auth-links">
-            <Link to="/login" className="nav-link">
-              Login
-            </Link>
-            <Link to="/signup" className="nav-link">
-              Sign Up
-            </Link>
-          </div>
-        )}
+        {/* CENTER: links */}
+        <div className="lc-links">
+          <NavLink to="/" className="lc-link">Home</NavLink>
+          <NavLink to="/catering" className="lc-link">Catering</NavLink>
+          <NavLink to="/gallery" className="lc-link">Gallery</NavLink>
+          <NavLink to="/contact" className="lc-link">Contact Us</NavLink>
+        </div>
+
+        {/* RIGHT: order pill + hamburger */}
+        <div className="lc-actions">
+          <NavLink to="/order" className="lc-order">Order Online</NavLink>
+          <button className="lc-burger" aria-label="Open menu">☰</button>
+        </div>
       </div>
     </nav>
   );
-};
-
-export default NavBar;
+}

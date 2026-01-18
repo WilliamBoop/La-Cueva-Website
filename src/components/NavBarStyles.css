@@ -1,72 +1,105 @@
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
+/* Outer bar */
+.lc-nav{
+  position: relative;
   top: 0;
   z-index: 100;
-  background-color: #f8f9fa;
-  padding: 1rem 2rem;
-  border-bottom: 1px solid #e9ecef;
+  background: #f7f2ea;
+  border-bottom: 1px solid rgba(0,0,0,.08);
 }
 
-.nav-brand a {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #333;
+/* Max-width container (this is a BIG part of the old look) */
+.lc-nav__inner{
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 10px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* BRAND */
+.lc-brand{
+  display: inline-flex;
+  flex-direction: column; /* logo on top, script under */
+  align-items: center;
+  gap: 10px;
   text-decoration: none;
 }
 
-.nav-brand a:hover {
-  color: #007bff;
+.lc-brand__logo{
+  width: 173px;
+  height: auto;
+  max-height: 95px; /* <-- key: controls header height */
+  object-fit: contain;
+  display: block;
 }
 
-.nav-links {
+.lc-brand__script{
+  font-family: "Dancing Script", cursive;  /* old site uses a script under logo */
+  font-size: 30px;
+  color: #3c5d5c;
+  margin-left: 10px;
+}
+
+/* CENTER LINKS */
+.lc-links{
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  gap: 54px;           /* spacing like the old screenshot */
 }
 
-.auth-links {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.nav-link {
-  color: #666;
+.lc-link{
+  font-family: "Fjalla One", sans-serif;
+  font-size: 22.4px;
+  line-height: 22.4px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #3c5d5c;
   text-decoration: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  transition: all 0.2s;
+  padding: 16px 26px;  /* matches the rule you found */
+  display: inline-block;
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
 }
 
-.nav-link:hover {
-  color: #007bff;
-  background-color: #e9ecef;
+.lc-link:hover{
+  color: #efc261;
+  opacity: 1;
 }
 
-.user-section {
+/* RIGHT SIDE */
+.lc-actions{
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 16px;
 }
 
-.username {
-  color: #666;
-  font-weight: 500;
+.lc-order{
+  font-family: "Fjalla One", sans-serif;
+  font-size: 22.4px;
+  line-height: 22.4px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #fff;
+  text-decoration: none;
+  background: #b43d2f;
+  padding: 16px 26px;
+  border-radius: 999px;
+  display: inline-block;
+  transition: background-color .2s ease-in-out;
 }
 
-.logout-btn {
-  background-color: #dc3545;
-  color: white;
+.lc-burger{
+  background: none;
   border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  font-size: 30px;
+  color: #3c5d5c;
   cursor: pointer;
-  font-size: 0.875rem;
-  transition: background-color 0.2s;
+  display: none; /* shown only on mobile */
 }
 
-.logout-btn:hover {
-  background-color: #c82333;
+/* Responsive: hide center links and show burger on small screens */
+@media (max-width: 1000px){
+  .lc-links{ display:none; }
+  .lc-burger{ display:block; }
 }
